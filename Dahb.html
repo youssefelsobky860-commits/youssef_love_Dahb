@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title></title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+    /* تم تعديل الألوان هنا - يمكنك تغيير القيم لأي درجة تفضلها */
+    --primary-color: #6a040f; 
+    --accent-color: #f8f1f2;
+    --text-color: #370617;
+    --glass-bg: rgba(255, 255, 255, 0.9);
+    --glow: 0 0 15px rgba(106, 4, 15, 0.3);
+    --spotify-green: #6a040f;
+    --spotify-black: #121212;
+    --spotify-gray: #181818;
+    --text-light: #ffffff;
+    --transition: all 0.3s ease;
+}
+
+/* تنسيق الصورة الجديد */
+.hero-photo {
+    width: 250px;
+    height: 250px;
+    margin: 20px auto;
+    border-radius: 50%;
+    border: 8px solid var(--primary-color);
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.hero-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+/* باقي الكود الأصلي كما هو تماماً */
+#passwordScreen { position: fixed; top:0; left:0; width:100%; height:100%; background: var(--accent-color); display:flex; justify-content:center; align-items:center; flex-direction:column; z-index:9999; text-align:center; }
+#passwordScreen input { padding:12px 20px; border-radius:10px; border:2px solid var(--primary-color); font-size:1rem; }
+#passwordScreen button { margin-top:20px; padding:12px 25px; border:none; border-radius:50px; background:var(--primary-color); color:white; font-weight:bold; cursor:pointer; }
+#wrongPass { color:red; margin-top:15px; display:none; }
+
+header { background: var(--glass-bg); padding: 1.5rem 5%; position: fixed; width: 100%; top: 0; z-index: 1000; display: flex; justify-content: space-between; align-items: center; backdrop-filter: blur(20px); border-bottom: 2px solid var(--primary-color); box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1); }
+.logo { font-size: 1.8rem; font-weight: 700; color: var(--primary-color); text-shadow: var(--glow); }
+.love-counter { font-weight: 700; color: white; background: var(--primary-color); padding: 10px 20px; border-radius: 50px; font-size: 1rem; box-shadow: var(--glow); }
+
+.modern-player { position: fixed; top: 115px; left: 50%; transform: translateX(-50%); z-index: 1001; width: 85%; max-width: 900px; height: 56px; display: flex; align-items: center; justify-content: space-between; direction: ltr; padding: 0 26px; background: var(--spotify-gray); border-radius: 999px; box-shadow: 0 10px 30px rgba(0,0,0,0.45); border: 1px solid rgba(255,255,255,0.08); }
+.play-pause-btn { width: 42px; height: 42px; background: var(--spotify-green); border-radius: 50%; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 15px rgba(106, 4, 15, 0.6); transition: var(--transition); }
+.play-pause-btn:hover { transform: scale(1.1); }
+.icon-container { width: 26px; height: 22px; display: flex; align-items: flex-end; gap: 4px; }
+.bar { width: 4px; background: var(--spotify-black); border-radius: 2px; animation: spotifyWave 1s infinite ease-in-out; }
+.bar:nth-child(1) { animation-delay: 0s; }
+.bar:nth-child(2) { animation-delay: .2s; }
+@keyframes spotifyWave { 0%, 100% { height: 30%; } 50% { height: 100%; } }
+.paused .bar { animation: none; height: 50%; }
+.music-text { font-size: 0.9rem; font-weight: 600; color: var(--text-light); opacity: 0.85; }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Outfit', 'Amiri', sans-serif; background-color: var(--accent-color); color: var(--text-color); overflow-x: hidden; }
+.floating-hearts { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+.heart { position: absolute; color: rgba(106, 4, 15, 0.3); animation: floatUp 6s linear infinite; }
+@keyframes floatUp { 0% { transform: translateY(100vh) rotate(0deg); opacity: 1; } 100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; } }
+
+.hero { height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; position: relative; z-index: 1; padding-top: 150px; }
+.hero h1 { font-size: 3.8rem; margin-bottom: 1.5rem; line-height: 1.2; }
+.hero h1 span { color: var(--primary-color); font-family: 'Amiri', serif; }
+.cta-button { padding: 18px 45px; background: var(--primary-color); color: white; border-radius: 50px; border: none; cursor: pointer; font-weight: bold; font-size: 1.2rem; box-shadow: 0 8px 20px rgba(106, 4, 15, 0.4); transition: var(--transition); }
+
+.message-section { padding: 8rem 5%; background: white; text-align: center; position: relative; z-index: 1; }
+.envelope-wrapper { cursor: pointer; display: inline-block; transition: var(--transition); }
+.envelope-wrapper:hover { transform: scale(1.1); }
+.hidden-message { margin: 0 auto; max-width: 800px; background: var(--accent-color); border-radius: 30px; text-align: right; padding: 0; opacity: 0; transition: opacity 0.5s ease; overflow: hidden; }
+.hidden-message.show { padding: 3.5rem; opacity: 1; border: 3px dashed var(--primary-color); margin-top: 3rem; box-shadow: 0 10px 40px rgba(0,0,0,0.05); }
+#typewriter-text { font-family: 'Amiri', serif; font-size: 1.5rem; line-height: 2.2; white-space: pre-wrap; }
+
+footer { background: var(--text-color); color: white; padding: 3rem; text-align: center; position: relative; z-index: 1; border-top: 4px solid var(--primary-color); }
+</style>
+</head>
+<body style="overflow:hidden;">
+
+<div id="passwordScreen">
+    <h2>ادخل كلمة السر</h2>
+    <input type="password" id="passwordInput" placeholder="كلمة السر">
+    <button onclick="checkPassword()">دخول</button>
+    <p id="wrongPass">كلمة السر خاطئة!</p>
+</div>
+
+<div class="floating-hearts" id="heartsContainer"></div>
+
+<header>
+    <div class="logo">قصتنا👩‍❤️‍👨</div>
+    <div class="love-counter" id="daysCounter">جاري الحساب... ❤️</div>
+    <nav><a href="https://www.instagram.com/youssef._.elsobky?igsh=ZmMyeG92Y2cycGx5" style="text-decoration:none; background: var(--primary-color); color: white; padding: 10px 22px; border-radius: 50px; font-weight: bold; font-size: 0.9rem; box-shadow: var(--glow);">chat me</a></nav>
+</header>
+
+<div class="modern-player">
+    <button class="play-pause-btn" onclick="toggleMusic()">
+        <div class="icon-container" id="iconContainer">
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+    </button>
+    <span class="music-text">MUSIC</span>
+    <audio id="bgMusic" loop>
+        <source src="https://files.catbox.moe/fgj9ue.mp3" type="audio/mpeg">
+    </audio>
+</div>
+
+<main>
+<section class="hero">
+    <h1><span>I love You</span><br>Om Ayan</h1>
+    <!-- الصورة -->
+    <div class="hero-photo">
+        <img src="https://files.catbox.moe/za2owh.jpg" alt="صورتنا">
+    </div>
+    <p style="margin-top: 20px; font-size: 1.3rem; font-weight: 500;">🩷 You Have A New Message</p>
+    <button onclick="document.getElementById('message').scrollIntoView({behavior: 'smooth'})" class="cta-button" style="margin-top: 20px;">click here</button>
+</section>
+
+<section class="message-section" id="message">
+<h2 style="margin-bottom: 50px; color: var(--primary-color); font-size: 2.2rem; font-weight: 700;">Massage For You</h2>
+<div class="envelope-wrapper" onclick="toggleMessage()">
+    <div id="envelopeEmoji" style="font-size: 5rem;">🙈</div>
+    <p id="clickText" style="font-weight: 700; margin-top: 15px; color: var(--text-color);">Click Here</p>
+</div>
+<div class="hidden-message" id="secretMessage">
+    <div id="typewriter-text"></div>
+</div> 
+</section>
+</main>
+
+<footer>      
+   <p style="font-size: 1.4rem; margin-bottom: 15px; letter-spacing: 2px;"> 👸🏻Y🤴🏻💕D </p>
+   <p style="opacity: 0.8;"> Made for Dahb - 2026</p>
+</footer>
+
+<script>
+// نفس الكود الخاص بك تماماً
+let typingStarted=false, typingInterval=null;
+const audio=document.getElementById('bgMusic');
+const icon=document.getElementById('iconContainer');
+const fullText=`دودو حبيبتي؛
+من اول يوم اتكلمنا وكان في حاجه بتشدني ليكي كنت بحاول اكابر بس اديني واقع دلوقتي😂💗
+ممكن لو قولتك دلوقتي اني بحبك اووي اووي مش هتصدقي لان احنا لسه عشرة يومين بس ولله انتي في اليومين دول عملتي اكتر من اللي وحده عملته في مشاعري في سنتين
+شبهي في كل حاجه حتته مني كدا تؤامي الروحى بقا 😂💗
+غيور اووي واناني في حبك فا متحاوليش تجربي عصبتي في الغيرة ولو قولتلك مره حاجه انتي مش مقتنعه اتكلمي ونتناقش ومتسبيش الزعل يوم يدخل بينا
+ممكن النصيب خلاص هيفرقنا بس ولله زي ما هيفرقنا هو جمعنا اليومين دول خلاني نعرف بعض ونحب بعض ونتعلق بس هيفرقنا في الاول والاخر نصيب يدهب ومتزعليش ونبي اكيد ربنا هيجمعنا في يوم
+بحبك اووي وهفضل احبك يدهبتيي طول عمري وانشاء الله نروح المانيا ونشوف بعض هناك اتمني اكون سيبت ذكري حلوه عني وديما تبقي فكرني تفتكرني وتقولي النصيب جمعنا انا وهو وعشقنا بعض بس فرقنا
+مش عاوز اقبلها نكد بس عملت الWeb دا علشان لو نستيني في يوم تفتكرني بيه😂😂💗
+بحبك يدهب اويي وعمر ما حد هياخد حبك ولا مكانتك عندي ابدا حتي لو مراتي نفسها خلي بالك من نفسك ومتنسيش الدواء في يوم لاني مش هتسحمل ضربتين فيكي علي الاقل ابقا شايفك كويسه وبصحه حلوه دي عندي كفاية
+ابقي خشي اكونتي اطمنيي عليا هاا مستنيش😂💗
+مبقيتش عارف اقول يام ايان ولا ام يوسف بس زي ما اتفقنا انتي هتسمي يوسف ونا هسمي دهب علشان نبقا فكرين بعض كل ما نشوفهم بس البت دهب بينتي هحبها اووي علشان هتفكرني بيكي😂💗
+بداية حكياتنا (1-7-2026)مش هكتب نهاية حكايتنا علشان حكايتنا مش هتخلص يدهب ربنا يخليكي ليا وميحرمنيش من حنيتك عليا في يوم خلي بالك من نفسك يا دهب علشان لما بيحصلك حاجه انا بحس بيها
+اتمني فعلا يكون يستهالك ويراعي فيكي ربنا ويحبك زي ما انا حبيتك بجد ويدهب الواد مزنبوش حاجه صحيح انا مش طايقه وعاوز اولع فيه بس خلاص يدهب هيبقا جوزك معلشي يدهب حاولي تحبيه علشان خاطري عارف مش هتحبيه زي بس خلاص يدهب يبقا جوزك
+بحبك اووي وعمري ما هبطل احبك خلي بالك من نفسك دهب ونبي متهمليش في نفسك يوم من الايام 
+لن نقول في النهايات ودعاً لكن سنقول اللي القاء علشان انشاء الله هنلتقي تاني🙂❤️‍🩹
+ دُمتِ لي شيئًا جميلًا'`;
+
+function fadeAudio(play=true,duration=500){
+    let step=50, interval=step, increment=step/duration;
+    if(play){ audio.volume=0; audio.play(); let fadeIn=setInterval(()=>{ audio.volume=Math.min(audio.volume+increment,1); if(audio.volume>=1) clearInterval(fadeIn); },interval);}
+    else { let fadeOut=setInterval(()=>{ audio.volume=Math.max(audio.volume-increment,0); if(audio.volume<=0){audio.pause(); clearInterval(fadeOut);} },interval);}
+}
+
+function toggleMessage(){
+    const messageBox=document.getElementById('secretMessage');
+    const textDisplay=document.getElementById('typewriter-text');
+    const emoji=document.getElementById('envelopeEmoji');
+    const clickText=document.getElementById('clickText');
+    if(typingStarted){ messageBox.classList.remove('show'); emoji.innerHTML="🙈"; clickText.innerHTML="click here🙈"; typingStarted=false; textDisplay.innerHTML=""; clearInterval(typingInterval); icon.classList.add('paused'); fadeAudio(false,500); return; }
+    typingStarted=true; messageBox.classList.add('show'); emoji.innerHTML="👩‍❤️‍👨"; clickText.innerHTML="أقرئي بقلبك..."; icon.classList.remove('paused'); fadeAudio(true,500);
+    let i=0; typingInterval=setInterval(()=>{ textDisplay.innerHTML = fullText.substring(0,i); i++; if(i>=fullText.length){ clearInterval(typingInterval); } },35);
+}
+
+function createHearts(){ 
+    const container=document.getElementById('heartsContainer'); 
+    setInterval(()=>{ 
+        const heart=document.createElement('div'); heart.classList.add('heart'); heart.innerHTML='💕'; 
+        heart.style.left=Math.random()*100+'vw'; heart.style.animationDuration=(Math.random()*3+4)+'s'; 
+        heart.style.fontSize=(Math.random()*10+20)+'px'; container.appendChild(heart); setTimeout(()=>heart.remove(),6000); 
+    },600); 
+}
+
+function updateLoveCounter(){ 
+    const startDate=new Date('2026-7-1'); 
+    const daysPassed=Math.floor((new Date()-startDate)/(1000*60*60*24)); 
+    document.getElementById('daysCounter').innerHTML=`نعرف بعض من ${daysPassed} يوم ❤️`; 
+}
+
+function toggleMusic(){ if(audio.paused){ audio.play(); icon.classList.remove('paused'); } else { audio.pause(); icon.classList.add('paused'); } }
+
+function checkPassword(){
+    if(document.getElementById('passwordInput').value==="172026"){ document.getElementById('passwordScreen').style.display="none"; document.body.style.overflow="auto"; } 
+    else { document.getElementById('wrongPass').style.display="block"; }
+}
+
+window.onload=()=>{ createHearts(); updateLoveCounter(); };
+</script>
+</body>
+</html>
